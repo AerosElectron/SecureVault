@@ -81,8 +81,20 @@ sudo apt install libsecret-tools libfontconfig1 libx11-6 libxrandr2 libxcursor1 
 
 Danach bauen und starten wie unter Arch Linux (ab `cd <Projektordner>/Linux`).
 
+### Browser-Erweiterung (Autofill)
+
+Unter Linux gibt es keinen systemweiten Autofill, den Browser nutzen. Stattdessen füllt SecureVault über eine Browser-Erweiterung aus (Chrome, Chromium, Edge, Brave, Vivaldi und Firefox): Unter dem Anmelde- oder Passwortfeld erscheinen die passenden Einträge, ein Klick füllt Benutzername und Passwort ein. Nach dem Anmelden fragt die Erweiterung außerdem, ob neue oder geänderte Passwörter gespeichert werden sollen.
+
+1. SecureVault einmal starten (die App trägt sich bei den Browsern ein) oder im Terminal `securevault --browser-setup` ausführen. Die Ausgabe nennt den Ordner der Erweiterung. Danach den Browser einmal neu starten.
+2. Erweiterung im Browser laden:
+   - **Chrome, Chromium, Edge, Brave, Vivaldi:** `chrome://extensions` (bei Edge `edge://extensions`, bei Brave `brave://extensions`) öffnen, den Entwicklermodus einschalten, „Entpackte Erweiterung laden“ wählen und den Ordner `~/.local/share/SecureVault/BrowserExtension/Chromium` auswählen.
+   - **Firefox:** `about:debugging#/runtime/this-firefox` öffnen, „Temporäres Add-on laden“ wählen und die Datei `~/.local/share/SecureVault/BrowserExtension/Firefox/manifest.json` auswählen. Firefox vergisst temporäre Add-ons beim Beenden.
+3. SecureVault entsperren, auf das SecureVault-Symbol der Erweiterung klicken und „Mit SecureVault koppeln“ wählen. In der App bestätigen. Die Kopplung ist nötig, damit nur diese Erweiterung Zugangsdaten abrufen darf.
+
+Grenzen: Browser, die als Flatpak oder Snap laufen, dürfen das Verbindungsprogramm meist nicht starten. Die App muss laufen und entsperrt sein. Mit `securevault --browser-remove` trägt sich SecureVault bei den Browsern wieder aus. Bei Problemen zeigt `securevault --selbsttest` die Zeile „Browser-Anbindung“.
+
 ### Hinweise
 
-- Unter Linux gibt es keine Biometrie, kein Autofill und keine Passkeys. Die Anmeldung läuft über das Tresor-Passwort.
-- Nicht alle Funktionen sind unter Linux getestet. Bei Fehlern hilft die Datei `build.log` bzw. die Ausgabe des Selbsttests.
-- Nur zum Testen ohne Schlüsselbund gibt es die Umgebungsvariable `SECUREVAULT_UNSAFE_FILE_STORAGE=1`. Dabei liegen Geheimnisse **unverschlüsselt** in einer Datei. Für den echten Einsatz nicht verwenden.
+- Unter Linux gibt es keine Biometrie und noch keine Passkeys. Die Anmeldung läuft über das Tresor-Passwort. Zugangsdaten füllt SecureVault in Browsern über die Browser-Erweiterung aus (siehe unten).
+- Nicht alle Funktionen sind unter Linux getestet. 
+
