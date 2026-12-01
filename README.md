@@ -38,7 +38,7 @@ Entwickelt mit **.NET MAUI 10** (C#) als Einzelprojekt von [AerosElectron](https
 |-----------|----------------|
 | Android   | 7.0 (API 24)   |
 | Windows   | Windows 10 (Version 1809) oder neuer, Windows 11 empfohlen |
-| Linux     | Arch Linux und Debian (experimentell, siehe [Linux](#linux-experimentell)) |
+| Linux     | Arch Linux, Ubuntu und Debian (experimentell, siehe [Linux](#linux-experimentell)) |
 
 ## Installation
 
@@ -46,7 +46,7 @@ Entwickelt mit **.NET MAUI 10** (C#) als Einzelprojekt von [AerosElectron](https
 2. Lade die aktuelle Version herunter:
    - **Android:** die `.apk`-Datei. Erlaube bei Nachfrage die Installation aus dieser Quelle.
    - **Windows:** das Setup (`.exe`).
-   - **Linux:** derzeit noch kein fertiges Paket, siehe [Linux](#linux-experimentell).
+   - **Linux:** das Paket für Arch Linux (`.pkg.tar.zst`) oder Debian (`.deb`), Installation per Befehl, siehe [Linux](#linux-experimentell).
 3. Starte SecureVault und lege dein Tresor-Passwort sowie die Zwei-Faktor-Anmeldung fest.
 4. **Notiere dir den Wiederherstellungsschlüssel** und bewahre ihn getrennt vom Gerät auf.
 
@@ -55,31 +55,50 @@ Entwickelt mit **.NET MAUI 10** (C#) als Einzelprojekt von [AerosElectron](https
 SecureVault läuft als erster Messlauf auch unter **Arch Linux** und **Debian**. Die Oberfläche ist dieselbe wie unter Android und Windows. Weil .NET MAUI selbst Linux nicht unterstützt, wird sie über [OpenMaui](https://github.com/open-maui/maui-linux) (MIT-Lizenz, SkiaSharp) unter X11 und Wayland gezeichnet. Geheimnisse, die SecureVault im sicheren Speicher des Geräts ablegt, liegen unter Linux im Schlüsselbund des Systems (Secret Service, z. B. GNOME Keyring, KWallet oder KeePassXC).
 
 Voraussetzungen:
-- **.NET 10 SDK**
-- **libsecret** mit dem Programm `secret-tool` sowie ein laufender, entsperrter Schlüsselbund
-- X11- bzw. Wayland-Sitzung mit Grafiktreiber (Mesa), Fontconfig und den X11-Bibliotheken
+- ein laufender, entsperrter Schlüsselbund (Secret Service)
+- X11- bzw. Wayland-Sitzung mit Grafiktreiber (Mesa)
+
+Das Paket bringt die .NET-Laufzeit mit, ein .NET-SDK ist zum Installieren nicht nötig. `libsecret` (mit `secret-tool`), Fontconfig und die X11-Bibliotheken zieht der Paketmanager automatisch nach.
 
 ### Arch Linux
 
+Installation direkt über den GitHub-Link (Arch, Manjaro, EndeavourOS …):
+
 ```bash
-sudo pacman -S --needed dotnet-sdk-10.0 libsecret fontconfig libx11 libxrandr libxcursor libxi mesa
-cd <Projektordner>/Linux
+sudo pacman -U https://github.com/AerosElectron/SecureVault/releases/download/Version-1.1.3/securevault-1.1.3-1-x86_64.pkg.tar.zst
+```
+
+pacman lädt das Paket von GitHub, installiert die Abhängigkeiten mit und legt SecureVault unter `/opt/securevault` ab. Gestartet wird über den Menüeintrag „SecureVault“ oder mit `securevault` im Terminal. Ein Update läuft mit demselben Befehl und der neuen Versionsnummer aus dem [Release](https://github.com/AerosElectron/SecureVault/releases). Entfernen mit `sudo pacman -R securevault`.
+
+Der Befehl `securevault --selbsttest` prüft ohne Fenster die Plattformdienste (Einstellungen, Schlüsselbund, Zwischenablage, Browser, Netzwerk).
+
+### Debian
+
+```bash
+wget https://github.com/AerosElectron/SecureVault/releases/download/Version-1.1.3/securevault_1.1.3_amd64.deb
+sudo apt install ./securevault_1.1.3_amd64.deb
+```
+
+`apt` installiert die Abhängigkeiten mit. Gestartet wird über den Menüeintrag „SecureVault“ oder mit `securevault`. Entfernen mit `sudo apt remove securevault`.
+
+### Aus dem Quelltext bauen
+
+Zum Entwickeln oder für eigene Änderungen:
+
+```bash
+# Arch Linux
+sudo pacman -S --needed git dotnet-sdk-10.0 libsecret fontconfig libx11 libxrandr libxcursor libxi mesa
+# Debian (das .NET-10-SDK kommt von https://dotnet.microsoft.com/download)
+sudo apt install git libsecret-tools libfontconfig1 libx11-6 libxrandr2 libxcursor1 libxi6 libgl1
+
+git clone --depth 1 https://github.com/AerosElectron/SecureVault.git
+cd SecureVault/Linux
 dotnet build -c Release 2>&1 | tee build.log
 dotnet run -c Release -- --selbsttest
 dotnet run -c Release
 ```
 
-`<Projektordner>` ist der Ordner mit dem SecureVault-Quelltext. Der Befehl mit `--selbsttest` prüft ohne Fenster die Plattformdienste (Einstellungen, Schlüsselbund, Zwischenablage, Browser, Netzwerk). Danach startet der letzte Befehl die App.
-
-### Debian
-
-Das .NET-10-SDK kommt von [Microsoft](https://dotnet.microsoft.com/download). Die übrigen Pakete:
-
-```bash
-sudo apt install libsecret-tools libfontconfig1 libx11-6 libxrandr2 libxcursor1 libxi6 libgl1
-```
-
-Danach bauen und starten wie unter Arch Linux (ab `cd <Projektordner>/Linux`).
+Als normaler Benutzer ausführen, nicht als root, und im Ordner `Linux` bauen (nicht im Hauptordner). Der Befehl mit `--selbsttest` prüft ohne Fenster die Plattformdienste, danach startet der letzte Befehl die App. Ein späteres Update des Quelltextes holt `git pull` im Ordner `SecureVault`. Eigene Pakete entstehen mit `bash SecureVault-Arch-Erstellen.sh` (Arch) bzw. `bash SecureVault-Deb-Erstellen.sh` (Debian) im Ordner `SecureVault/Linux`.
 
 ### Browser-Erweiterung (Autofill)
 
@@ -95,6 +114,6 @@ Grenzen: Browser, die als Flatpak oder Snap laufen, dürfen das Verbindungsprogr
 
 ### Hinweise
 
-- Unter Linux gibt es keine Biometrie und noch keine Passkeys. Die Anmeldung läuft über das Tresor-Passwort. Zugangsdaten füllt SecureVault in Browsern über die Browser-Erweiterung aus (siehe unten).
-- Nicht alle Funktionen sind unter Linux getestet. 
+- Unter Linux gibt es keine Biometrie und noch keine Passkeys. Die Anmeldung läuft über das Tresor-Passwort. Zugangsdaten füllt SecureVault in Browsern über die Browser-Erweiterung aus (siehe oben).
+- Nicht alle Funktionen sind unter Linux getestet.
 
