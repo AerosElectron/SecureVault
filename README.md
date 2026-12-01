@@ -61,13 +61,14 @@ Das Paket bringt die .NET-Laufzeit mit, ein .NET-SDK ist zum Installieren nicht 
 
 ### Arch Linux
 
-Installation direkt über den GitHub-Link (Arch, Manjaro, EndeavourOS …):
+Paket von GitHub laden und installieren (Arch, Manjaro, EndeavourOS …):
 
 ```bash
-sudo pacman -U https://github.com/AerosElectron/SecureVault/releases/download/Version-1.1.3/securevault-1.1.3-1-x86_64.pkg.tar.gz
+curl -LO https://github.com/AerosElectron/SecureVault/releases/download/Version-1.1.3/securevault-1.1.3-1-x86_64.pkg.tar.gz
+sudo pacman -U securevault-1.1.3-1-x86_64.pkg.tar.gz
 ```
 
-pacman lädt das Paket von GitHub, installiert die Abhängigkeiten mit und legt SecureVault unter `/opt/securevault` ab. Gestartet wird über den Menüeintrag „SecureVault“ oder mit `securevault` im Terminal. Ein Update läuft mit demselben Befehl und der neuen Versionsnummer aus dem [Release](https://github.com/AerosElectron/SecureVault/releases). Entfernen mit `sudo pacman -R securevault`.
+Das Paket wird erst geladen und dann als lokale Datei installiert. Mit `pacman -U <URL>` direkt würde pacman eine Signaturdatei verlangen, die es für dieses Paket nicht gibt. pacman installiert die Abhängigkeiten mit und legt SecureVault unter `/opt/securevault` ab. Gestartet wird über den Menüeintrag „SecureVault“ oder mit `securevault` im Terminal. Ein Update läuft mit denselben Befehlen und der neuen Versionsnummer aus dem [Release](https://github.com/AerosElectron/SecureVault/releases). Entfernen mit `sudo pacman -R securevault`.
 
 Der Befehl `securevault --selbsttest` prüft ohne Fenster die Plattformdienste (Einstellungen, Schlüsselbund, Zwischenablage, Browser, Netzwerk).
 
