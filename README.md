@@ -1,4 +1,3 @@
-
 # SecureVault
 
 **SecureVault** ist ein Passwortmanager für **Android** und **Windows** (zusätzlich als experimentelle Version für **Linux**). Er speichert deine Zugangsdaten verschlüsselt in einem Tresor, füllt sie in Apps und Browsern automatisch aus und hilft dir, schwache, doppelt verwendete und geleakte Passwörter zu finden.
@@ -46,7 +45,7 @@ Entwickelt mit **.NET MAUI 10** (C#) als Einzelprojekt von [AerosElectron](https
 2. Lade die aktuelle Version herunter:
    - **Android:** die `.apk`-Datei. Erlaube bei Nachfrage die Installation aus dieser Quelle.
    - **Windows:** das Setup (`.exe`).
-   - **Linux:** das Paket für Arch Linux (`.pkg.tar.zst`) oder Debian (`.deb`), Installation per Befehl, siehe [Linux](#linux-experimentell).
+   - **Linux:** das Paket für Arch Linux (`.pkg.tar.gz`) oder Debian (`.deb`), Installation per Befehl, siehe [Linux](#linux-experimentell).
 3. Starte SecureVault und lege dein Tresor-Passwort sowie die Zwei-Faktor-Anmeldung fest.
 4. **Notiere dir den Wiederherstellungsschlüssel** und bewahre ihn getrennt vom Gerät auf.
 
@@ -65,7 +64,7 @@ Das Paket bringt die .NET-Laufzeit mit, ein .NET-SDK ist zum Installieren nicht 
 Installation direkt über den GitHub-Link (Arch, Manjaro, EndeavourOS …):
 
 ```bash
-sudo pacman -U https://github.com/AerosElectron/SecureVault/releases/download/Version-1.1.3/securevault-1.1.3-1-x86_64.pkg.tar.zst
+sudo pacman -U https://github.com/AerosElectron/SecureVault/releases/download/Version-1.1.3/securevault-1.1.3-1-x86_64.pkg.tar.gz
 ```
 
 pacman lädt das Paket von GitHub, installiert die Abhängigkeiten mit und legt SecureVault unter `/opt/securevault` ab. Gestartet wird über den Menüeintrag „SecureVault“ oder mit `securevault` im Terminal. Ein Update läuft mit demselben Befehl und der neuen Versionsnummer aus dem [Release](https://github.com/AerosElectron/SecureVault/releases). Entfernen mit `sudo pacman -R securevault`.
@@ -80,25 +79,6 @@ sudo apt install ./securevault_1.1.3_amd64.deb
 ```
 
 `apt` installiert die Abhängigkeiten mit. Gestartet wird über den Menüeintrag „SecureVault“ oder mit `securevault`. Entfernen mit `sudo apt remove securevault`.
-
-### Aus dem Quelltext bauen
-
-Zum Entwickeln oder für eigene Änderungen:
-
-```bash
-# Arch Linux
-sudo pacman -S --needed git dotnet-sdk-10.0 libsecret fontconfig libx11 libxrandr libxcursor libxi mesa
-# Debian (das .NET-10-SDK kommt von https://dotnet.microsoft.com/download)
-sudo apt install git libsecret-tools libfontconfig1 libx11-6 libxrandr2 libxcursor1 libxi6 libgl1
-
-git clone --depth 1 https://github.com/AerosElectron/SecureVault.git
-cd SecureVault/Linux
-dotnet build -c Release 2>&1 | tee build.log
-dotnet run -c Release -- --selbsttest
-dotnet run -c Release
-```
-
-Als normaler Benutzer ausführen, nicht als root, und im Ordner `Linux` bauen (nicht im Hauptordner). Der Befehl mit `--selbsttest` prüft ohne Fenster die Plattformdienste, danach startet der letzte Befehl die App. Ein späteres Update des Quelltextes holt `git pull` im Ordner `SecureVault`. Eigene Pakete entstehen mit `bash SecureVault-Arch-Erstellen.sh` (Arch) bzw. `bash SecureVault-Deb-Erstellen.sh` (Debian) im Ordner `SecureVault/Linux`.
 
 ### Browser-Erweiterung (Autofill)
 
@@ -116,4 +96,3 @@ Grenzen: Browser, die als Flatpak oder Snap laufen, dürfen das Verbindungsprogr
 
 - Unter Linux gibt es keine Biometrie und noch keine Passkeys. Die Anmeldung läuft über das Tresor-Passwort. Zugangsdaten füllt SecureVault in Browsern über die Browser-Erweiterung aus (siehe oben).
 - Nicht alle Funktionen sind unter Linux getestet.
-
